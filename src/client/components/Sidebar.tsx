@@ -290,7 +290,7 @@ function AccountFooter({ ready }: { ready: boolean }) {
             }
           >
             <Wallet className="size-4" />
-            <span>Price Watch</span>
+            <span>PriceLens</span>
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarNavLink

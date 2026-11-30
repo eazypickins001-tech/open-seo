@@ -36,6 +36,7 @@ import {
   chatGptSignInPlugins,
 } from "@/server/auth/chatgpt-sign-in";
 import { stripeProjectsLoginPlugin } from "@/server/stripe-projects/login-plugin";
+import { marketlensSsoPlugin } from "@/server/sso/marketlens-plugin";
 import { captureDubReferralSignup } from "@/server/referrals/dub";
 import {
   captureMetaSetupStep,
@@ -288,6 +289,7 @@ function createAuth() {
     plugins: [
       ...baseAuthConfig.plugins,
       ...(usesBetterAuth(env.AUTH_MODE) ? [createApiKeyPlugin()] : []),
+    ...(usesBetterAuth(env.AUTH_MODE) ? [marketlensSsoPlugin()] : []),
       ...(isHostedAuthMode(env.AUTH_MODE) ? chatGptSignInPlugins(env) : []),
       ...(isHostedAuthMode(env.AUTH_MODE) ? [stripeProjectsLoginPlugin()] : []),
       ...(turnstileSecretKey
