@@ -11,11 +11,11 @@ import {
 import { SUPPORT_EMAIL } from "@/client/lib/support";
 import { pageHead } from "@/client/lib/pageHead";
 
-const DISCORD_URL = "https://discord.gg/c9uGs3cFXr";
-const GITHUB_URL = "https://github.com/every-app/open-seo";
+const MANAGED_URL = "https://marketlens.getajira.online/#managed";
+const PRICING_URL = "https://marketlens.getajira.online/#pricing";
 
 export const Route = createFileRoute("/_app/support")({
-  head: () => pageHead("Help & Community"),
+  head: () => pageHead("Support"),
   component: SupportPage,
 });
 
@@ -25,11 +25,11 @@ function SupportPage() {
       <div className="mx-auto max-w-7xl space-y-8">
         <div className="space-y-1">
           <p className="text-sm font-medium text-muted-foreground">
-            Help & Community
+            Support
           </p>
           <PageHeader
-            title="We want to hear from you"
-            description="We want to talk to you! We're super open to feedback and want to learn how you work so we can make OpenSEO better."
+            title="Talk to a person"
+            description="Tell us what is broken, what is confusing, or what you need tracked. A person reads every message and replies."
           />
         </div>
 
@@ -54,17 +54,17 @@ function SupportPage() {
           </Card>
 
           <SupportLinkCard
-            href={DISCORD_URL}
-            title="Discord"
-            description="Ask for help, share ideas and learn from the community."
-            cta="Join the Discord"
+            href={MANAGED_URL}
+            title="Done for you"
+            description="We can set up your projects, keywords and competitor tracking for you."
+            cta="Ask about managed setup"
           />
 
           <SupportLinkCard
-            href={`${GITHUB_URL}/issues`}
-            title="GitHub Issues"
-            description="Report bugs or request features on GitHub."
-            cta="Open an issue"
+            href={PRICING_URL}
+            title="Plans and pricing"
+            description="See what each plan includes before you commit."
+            cta="See pricing"
           />
         </div>
       </div>
