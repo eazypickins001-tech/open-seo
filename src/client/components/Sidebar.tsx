@@ -13,6 +13,7 @@ import {
   LogOut,
   Settings,
   User,
+  Wallet,
 } from "lucide-react";
 import { organizationContextQueryOptions } from "@/client/features/team/organizationQueries";
 import { switchOrganization } from "@/serverFunctions/organization";
@@ -278,6 +279,20 @@ function AccountFooter({ ready }: { ready: boolean }) {
   return (
     <UiSidebarFooter className="gap-0 border-t border-sidebar-border pb-safe">
       <SidebarMenu>
+        <SidebarMenuItem>
+          <SidebarMenuButton
+            render={
+              <a
+                href="https://marketlens.getajira.online"
+                target="_blank"
+                rel="noreferrer"
+              />
+            }
+          >
+            <Wallet className="size-4" />
+            <span>Price Watch</span>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
         <SidebarNavLink
           icon={CircleHelp}
           label="Help & Community"
