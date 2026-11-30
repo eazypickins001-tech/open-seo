@@ -349,3 +349,74 @@ html[data-theme="openseo-dark"] {
   --trend-tooltip-border: oklch(40% 0.01 255 / 0.65);
   --trend-tooltip-shadow: oklch(0% 0 0 / 0.35);
 }
+
+/* ---------------------------------------------------------------------------
+   MarketLens brand overrides. Colours sampled from the reference design:
+   page #070b18, lime #d7f501, cream #f3f5e9, tan #f1d69d.
+   --------------------------------------------------------------------------- */
+:where(:root),
+[data-theme='openseo'] {
+  --background: #ecebe1;
+  --foreground: #070b18;
+  --card: #f3f5e9;
+  --card-foreground: #070b18;
+  --popover: #f3f5e9;
+  --popover-foreground: #070b18;
+  --primary: #d7f501;
+  --primary-foreground: #070b18;
+  --secondary: #e3e1d4;
+  --secondary-foreground: #070b18;
+  --muted: #e3e1d4;
+  --muted-foreground: #5b6256;
+  --accent: #f4fbd2;
+  --accent-foreground: #4e5c00;
+  --border: #dedccd;
+  --input: #d5d2c1;
+  --ring: #7a8f00;
+  --sidebar: #f3f5e9;
+  --sidebar-foreground: #070b18;
+  --sidebar-primary: #d7f501;
+  --sidebar-primary-foreground: #070b18;
+  --sidebar-accent: #f4fbd2;
+  --sidebar-accent-foreground: #4e5c00;
+  --sidebar-border: #dedccd;
+  --sidebar-ring: #7a8f00;
+  --chart-1: #7a8f00;
+  --chart-2: #b08a00;
+  --chart-3: #2f6f5e;
+  --chart-4: #8c5a00;
+  --chart-5: #4b5563;
+}
+
+[data-theme='openseo-dark'] {
+  --background: #070b18;
+  --foreground: #f3f5e9;
+  --card: #0d1424;
+  --card-foreground: #f3f5e9;
+  --popover: #0d1424;
+  --popover-foreground: #f3f5e9;
+  --primary: #d7f501;
+  --primary-foreground: #070b18;
+  --secondary: #1b2436;
+  --secondary-foreground: #f3f5e9;
+  --muted: #1b2436;
+  --muted-foreground: #9aa3b2;
+  --accent: #1c2603;
+  --accent-foreground: #d7f501;
+  --border: #1b2436;
+  --input: #243247;
+  --ring: #d7f501;
+  --sidebar: #0d1424;
+  --sidebar-foreground: #f3f5e9;
+  --sidebar-primary: #d7f501;
+  --sidebar-primary-foreground: #070b18;
+  --sidebar-accent: #1c2603;
+  --sidebar-accent-foreground: #d7f501;
+  --sidebar-border: #1b2436;
+  --sidebar-ring: #d7f501;
+  --chart-1: #d7f501;
+  --chart-2: #f1d69d;
+  --chart-3: #6ee7b7;
+  --chart-4: #fbbf24;
+  --chart-5: #93c5fd;
+}

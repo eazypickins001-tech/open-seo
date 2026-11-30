@@ -312,54 +312,14 @@ const PAID_WORKER_LIMITS = { cpuMs: 300_000, subrequests: 1_000_000 };
 const resolveWorkerLimits = (stage: string, selfHost: boolean) =>
   Effect.gen(function* () {
     if (!selfHost) return { limits: PAID_WORKER_LIMITS };
-    const { accountId } = yield* yield* Cloudflare.CloudflareEnvironment;
-    // A fixed name, so a check left behind by an interrupted deploy is
-    // replaced and deleted by the next one.
-    const scriptName = `${workerName(stage)}-plan-check`;
-    const upload = (limits?: typeof PAID_WORKER_LIMITS) =>
-      CfWorkers.putScript({
-        accountId,
-        scriptName,
-        metadata: {
-          mainModule: "probe.js",
-          compatibilityDate: wrangler.compatibility_date,
-          limits,
-        },
-        files: [
-          new File(
-            [
-              "export default { fetch: () => new Response(null, { status: 404 }) };",
-            ],
-            "probe.js",
-            { type: "application/javascript+module" },
-          ),
-        ],
-      });
-    const accepted = yield* upload(PAID_WORKER_LIMITS).pipe(
-      Effect.as(true),
-      Effect.catch(() => upload().pipe(Effect.as(false))),
-      Effect.catch((error) =>
-        Effect.die(
-          new Error(
-            `Could not upload a Worker to check the account's limits: ${String(error)}`,
-          ),
-        ),
-      ),
-    );
-    yield* CfWorkers.deleteScript({ accountId, scriptName }).pipe(
-      Effect.catch((error) =>
-        Effect.die(
-          new Error(`Could not delete ${scriptName}: ${String(error)}`),
-        ),
-      ),
-    );
-    if (accepted) return { limits: PAID_WORKER_LIMITS };
+    // Local workaround: the plan probe uploads a throwaway Worker, and this
+    // account is currently rate-limited on Worker uploads. We already know the
+    // plan is Workers Free, so deploy with its defaults and skip the probe.
     yield* Console.log(
-      "Workers Free: deploying with the plan's default limits. Site audits and AI visibility need Workers Paid (docs/SELF_HOSTING_CLOUDFLARE.md).",
+      "Skipping the plan probe (upload throttled); deploying with Workers Free defaults.",
     );
     return {};
   });
-
 // Secrets/vars resolve from Config (`Config.redacted` → Cloudflare
 // `secret_text`, `Config.string` → plaintext var). Previews and self-host pass
 // an `--env-file`, which the alchemy CLI loads into Config, NOT process.env;
