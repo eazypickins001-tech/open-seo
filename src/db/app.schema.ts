@@ -576,4 +576,15 @@ export const crawlerCredentials = sqliteTable(
   ],
 );
 
+/**
+ * Per-user AI provider settings. The OpenRouter key is sealed with AES-GCM
+ * before it is stored and is never returned to the client.
+ */
+export const organizationAiSettings = sqliteTable("organization_ai_settings", {
+  organizationId: text("organization_id").primaryKey(),
+  keyCiphertext: text("key_ciphertext"),
+  researchModel: text("research_model"),
+  updatedAt: integer("updated_at", { mode: "timestamp" }).notNull(),
+});
+
 export { dataRefreshClaims } from "./dashboard.schema";

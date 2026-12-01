@@ -22,6 +22,7 @@ import {
   requireOpenRouterAccess,
   type OpenRouterAccess,
 } from "@/server/lib/openrouter";
+import { projectOpenRouter } from "@/server/ai/user-settings";
 import { buildCacheKey, getCached, setCached } from "@/server/lib/r2-cache";
 import { getOptionalEnvValue } from "@/server/lib/runtime-env";
 import { normalizeAiSuggestion } from "@/shared/ai-prompt-suggestions";
@@ -131,7 +132,8 @@ export async function researchAiPrompts(
     customer,
     "You need usage credits to research prompts.",
     async () => {
-      const openRouter = await requireOpenRouterAccess();
+      const personal = await projectOpenRouter(input.projectId);
+      const openRouter = personal?.access ?? (await requireOpenRouterAccess());
       // DataForSEO has ChatGPT prompt data only in US English.
       const found = await loadPrompts(
         {
@@ -148,6 +150,7 @@ export async function researchAiPrompts(
           keyword,
           prompts: found.prompts,
           openRouter,
+        model: personal?.researchModel ?? null,
         },
         customer,
       );
@@ -259,6 +262,7 @@ async function relevantQuestions(
     keyword: string;
     prompts: CachedPrompt[];
     openRouter: OpenRouterAccess;
+    model?: string | null;
   },
   customer: BillingCustomerContext,
 ): Promise<Set<string>> {
@@ -294,7 +298,8 @@ async function relevantQuestions(
   const result = await generateText({
     model: buildChatAgentModel(
       input.openRouter,
-      (await getOptionalEnvValue("OPENROUTER_MODEL_RESEARCH")) ??
+      input.model ??
+        (await getOptionalEnvValue("OPENROUTER_MODEL_RESEARCH")) ??
         (await getOptionalEnvValue("OPENROUTER_MODEL")),
       "low",
     ),

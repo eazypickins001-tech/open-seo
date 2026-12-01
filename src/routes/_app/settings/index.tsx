@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { AiProviderSettings } from "@/client/features/settings/AiProviderSettings";
 import { ApiKeySettings } from "@/client/features/settings/ApiKeySettings";
 import { SectionHeader } from "@/client/components/PageHeader";
 import { Button } from "@/client/components/ui/button";
@@ -41,6 +42,8 @@ function PersonalSettings() {
       {isEveryAppClientAuthMode() ? <EveryAppSettings /> : null}
 
       {isHosted ? <McpConnectionsSettings /> : null}
+
+      {hasAccounts ? <AiProviderSettings /> : null}
 
       {hasAccounts ? <ApiKeySettings /> : null}
 

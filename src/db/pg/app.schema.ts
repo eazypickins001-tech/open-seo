@@ -560,5 +560,13 @@ export const crawlerCredentials = pgTable(
   ],
 );
 
+/** Per-user AI provider settings. The key is sealed before storage. */
+export const organizationAiSettings = pgTable("organization_ai_settings", {
+  organizationId: text("organization_id").primaryKey(),
+  keyCiphertext: text("key_ciphertext"),
+  researchModel: text("research_model"),
+  updatedAt: timestampColumn("updated_at").notNull().default(isoNow),
+});
+
 // Cross-request refresh claims survive Worker instances and prevent duplicate spend.
 export { dataRefreshClaims } from "./dashboard.schema";

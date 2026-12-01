@@ -13,6 +13,7 @@ import {
   buildChatAgentModel,
   requireOpenRouterAccess,
 } from "@/server/lib/openrouter";
+import { projectOpenRouter } from "@/server/ai/user-settings";
 import { getOptionalEnvValue } from "@/server/lib/runtime-env";
 import { AppError } from "@/server/lib/errors";
 import {
@@ -63,14 +64,16 @@ export async function generateAiPrompts(
       "VALIDATION_ERROR",
       "Archive unused prompts before generating more.",
     );
+  const personal = await projectOpenRouter(input.projectId);
   const result = await withResearchAdmission(
     customer,
     "You need usage credits to generate prompts.",
     async () =>
       generateText({
         model: buildChatAgentModel(
-          await requireOpenRouterAccess(),
-          await getOptionalEnvValue("OPENROUTER_MODEL"),
+          personal?.access ?? (await requireOpenRouterAccess()),
+          personal?.researchModel ??
+            (await getOptionalEnvValue("OPENROUTER_MODEL")),
           "low",
         ),
         output: Output.object({ schema: generatedAiTopicSchema }),

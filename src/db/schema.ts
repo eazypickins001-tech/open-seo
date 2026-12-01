@@ -120,6 +120,7 @@ export const {
   dashboardStepDismissals,
   backlinkSnapshots,
   dataRefreshClaims,
+  organizationAiSettings,
   crawlerCredentials,
   projectContextSections,
   projectCompetitors,
