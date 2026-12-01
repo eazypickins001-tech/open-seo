@@ -45,6 +45,7 @@ import { Route as AppPProjectIdRouteRouteImport } from './routes/_app/p/$project
 import { Route as AppSettingsIndexRouteImport } from './routes/_app/settings/index'
 import { Route as AppSettingsOrganizationRouteImport } from './routes/_app/settings/organization'
 import { Route as AuthenticatedOnboardingIndexRouteImport } from './routes/_authenticated.onboarding.index'
+import { Route as ApiAiVisibilityExportRouteImport } from './routes/api/ai-visibility/export'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiAutumnSplatRouteImport } from './routes/api/autumn/$'
 import { Route as ETokenIndexRouteImport } from './routes/e/$token/index'
@@ -269,6 +270,11 @@ const AuthenticatedOnboardingIndexRoute =
     path: '/onboarding/',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const ApiAiVisibilityExportRoute = ApiAiVisibilityExportRouteImport.update({
+  id: '/api/ai-visibility/export',
+  path: '/api/ai-visibility/export',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -532,6 +538,7 @@ export interface FileRoutesByFullPath {
   '/help/dataforseo-api-key': typeof AppHelpDataforseoApiKeyRoute
   '/help/openrouter-api-key': typeof AppHelpOpenrouterApiKeyRoute
   '/settings/organization': typeof AppSettingsOrganizationRoute
+  '/api/ai-visibility/export': typeof ApiAiVisibilityExportRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/autumn/$': typeof ApiAutumnSplatRoute
   '/e/$token/$widget': typeof ETokenWidgetRoute
@@ -607,6 +614,7 @@ export interface FileRoutesByTo {
   '/help/dataforseo-api-key': typeof AppHelpDataforseoApiKeyRoute
   '/help/openrouter-api-key': typeof AppHelpOpenrouterApiKeyRoute
   '/settings/organization': typeof AppSettingsOrganizationRoute
+  '/api/ai-visibility/export': typeof ApiAiVisibilityExportRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/autumn/$': typeof ApiAutumnSplatRoute
   '/e/$token/$widget': typeof ETokenWidgetRoute
@@ -684,6 +692,7 @@ export interface FileRoutesById {
   '/_app/help/dataforseo-api-key': typeof AppHelpDataforseoApiKeyRoute
   '/_app/help/openrouter-api-key': typeof AppHelpOpenrouterApiKeyRoute
   '/_app/settings/organization': typeof AppSettingsOrganizationRoute
+  '/api/ai-visibility/export': typeof ApiAiVisibilityExportRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/autumn/$': typeof ApiAutumnSplatRoute
   '/e/$token/$widget': typeof ETokenWidgetRoute
@@ -763,6 +772,7 @@ export interface FileRouteTypes {
     | '/help/dataforseo-api-key'
     | '/help/openrouter-api-key'
     | '/settings/organization'
+    | '/api/ai-visibility/export'
     | '/api/auth/$'
     | '/api/autumn/$'
     | '/e/$token/$widget'
@@ -838,6 +848,7 @@ export interface FileRouteTypes {
     | '/help/dataforseo-api-key'
     | '/help/openrouter-api-key'
     | '/settings/organization'
+    | '/api/ai-visibility/export'
     | '/api/auth/$'
     | '/api/autumn/$'
     | '/e/$token/$widget'
@@ -914,6 +925,7 @@ export interface FileRouteTypes {
     | '/_app/help/dataforseo-api-key'
     | '/_app/help/openrouter-api-key'
     | '/_app/settings/organization'
+    | '/api/ai-visibility/export'
     | '/api/auth/$'
     | '/api/autumn/$'
     | '/e/$token/$widget'
@@ -980,6 +992,7 @@ export interface RootRouteChildren {
   ApiSignUpStatusRoute: typeof ApiSignUpStatusRoute
   RReportIdRoute: typeof RReportIdRoute
   StripeProjectsLoginRoute: typeof StripeProjectsLoginRoute
+  ApiAiVisibilityExportRoute: typeof ApiAiVisibilityExportRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiAutumnSplatRoute: typeof ApiAutumnSplatRoute
   ETokenWidgetRoute: typeof ETokenWidgetRoute
@@ -1248,6 +1261,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/onboarding/'
       preLoaderRoute: typeof AuthenticatedOnboardingIndexRouteImport
       parentRoute: typeof AuthenticatedRoute
+    }
+    '/api/ai-visibility/export': {
+      id: '/api/ai-visibility/export'
+      path: '/api/ai-visibility/export'
+      fullPath: '/api/ai-visibility/export'
+      preLoaderRoute: typeof ApiAiVisibilityExportRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/auth/$': {
       id: '/api/auth/$'
@@ -1757,6 +1777,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiSignUpStatusRoute: ApiSignUpStatusRoute,
   RReportIdRoute: RReportIdRoute,
   StripeProjectsLoginRoute: StripeProjectsLoginRoute,
+  ApiAiVisibilityExportRoute: ApiAiVisibilityExportRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiAutumnSplatRoute: ApiAutumnSplatRoute,
   ETokenWidgetRoute: ETokenWidgetRoute,
