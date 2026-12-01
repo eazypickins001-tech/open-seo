@@ -294,7 +294,8 @@ async function relevantQuestions(
   const result = await generateText({
     model: buildChatAgentModel(
       input.openRouter,
-      await getOptionalEnvValue("OPENROUTER_MODEL"),
+      (await getOptionalEnvValue("OPENROUTER_MODEL_RESEARCH")) ??
+        (await getOptionalEnvValue("OPENROUTER_MODEL")),
       "low",
     ),
     output: Output.object({ schema: relevanceOutputSchema }),

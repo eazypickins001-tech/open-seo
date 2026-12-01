@@ -67,7 +67,9 @@ export function buildSamChatModel(
   }
   return buildChatAgentModel(
     access,
-    getEnvValueSync(env, "OPENROUTER_MODEL"),
+    // SAM needs tool calling, so it gets its own override before the shared one.
+    getEnvValueSync(env, "OPENROUTER_MODEL_SAM") ??
+      getEnvValueSync(env, "OPENROUTER_MODEL"),
     reasoningEffort,
   );
 }

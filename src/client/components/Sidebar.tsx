@@ -283,7 +283,7 @@ function AccountFooter({ ready }: { ready: boolean }) {
           <SidebarMenuButton
             render={
               <a
-                href="https://marketlens.getajira.online"
+                href="https://marketlens.getajira.online/onboarding"
                 target="_blank"
                 rel="noreferrer"
               />
