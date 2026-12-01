@@ -10,9 +10,13 @@ import { z } from "zod";
  *
  * MarketLens mints a short-lived HMAC token for the signed-in address and opens
  * /marketlens-sso?token=..., which posts it here. Same mechanism as the Stripe
- * Projects login: resolve the existing account, create a session, set the
- * cookie. We deliberately do NOT create accounts here; an unknown address gets
- * a clear error instead of a silent second identity.
+ * Projects login: verify, resolve or create the account, create a session, set
+ * the cookie.
+ *
+ * Account creation is safe here because reaching this code requires a valid
+ * token, and MarketLens only mints one after the person proved control of the
+ * address with a magic link. One email, one account: an existing address is
+ * never duplicated.
  */
 
 interface SsoPayload {
@@ -74,19 +78,23 @@ export function marketlensSsoPlugin() {
           }
 
           const { internalAdapter } = ctx.context;
-          const existing = await internalAdapter.findUserByEmail(payload.email.toLowerCase());
+          const email = payload.email.toLowerCase();
+          const existing = await internalAdapter.findUserByEmail(email);
 
-          if (!existing?.user) {
-            throw new APIError("BAD_REQUEST", {
-              message: "No OpenSEO account for this address yet. Sign in once, then the link will work.",
-            });
-          }
+          const user =
+            existing?.user ??
+            (await internalAdapter.createUser({
+              email,
+              name: email.split("@")[0] || "RankLens user",
+              // The token can only exist because MarketLens verified the
+              // address with a magic link, so there is nothing left to prove.
+              emailVerified: true,
+            }));
 
-          const user = existing.user;
           const session = await internalAdapter.createSession(user.id);
           await setSessionCookie(ctx, { session, user });
 
-          return ctx.json({ path: "/" });
+          return ctx.json({ path: "/", created: !existing?.user });
         },
       ),
     },
