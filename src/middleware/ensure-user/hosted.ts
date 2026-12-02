@@ -1,6 +1,7 @@
 import { getAuth, hasBetterAuthConfig } from "@/lib/auth";
 import { getActiveOrganizationId } from "@/lib/auth-session";
 import { AuthRepository } from "@/server/auth/repositories/AuthRepository";
+import { ProjectRepository } from "@/server/features/projects/repositories/ProjectRepository";
 import { resolveActiveHostedOrganization } from "@/server/auth/default-hosted-organization";
 import { AppError } from "@/server/lib/errors";
 import type { EnsuredUserContext } from "./types";
@@ -55,6 +56,13 @@ export async function resolveHostedContext(
     session.user.id,
     (body) => authApi.createOrganization({ body }),
   );
+
+  // A new workspace should open on something usable, not an empty state.
+  // The partial unique index makes this safe if two requests race.
+  const existingProjects = await ProjectRepository.countProjects(resolved.organizationId);
+  if (existingProjects === 0) {
+    await ProjectRepository.tryCreateDefaultProject(resolved.organizationId);
+  }
 
   await authApi.setActiveOrganization({
     headers,

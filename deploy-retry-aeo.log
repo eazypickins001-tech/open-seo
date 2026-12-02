@@ -1,0 +1,33 @@
+﻿2026-12-02T01:10:05.6107432+01:00 retry start
+Skipping the plan probe (upload throttled); deploying with Workers Free defaults.
+Plan: 1 to update, 10 to noop
+[ai-visibility-workflow-selfhost] noop
+[BetterAuthSecret] noop
+[DB] noop
+[KV] noop
+[local-rank-workflow-selfhost] noop
+[OAUTH_KV] noop
+[open-seo] update
+[open-seo-audit] noop
+[R2] noop
+[rank-check-workflow-selfhost] noop
+[site-audit-workflow-selfhost] noop
+
+[open-seo] pending
+[open-seo] updating
+[open-seo] fail
+[01:12:30.420] ERROR (#3): TooManyRequests: Rate limited. Please wait and consider throttling your request speed
+    at Object.matchError (file:///C:/Users/Apple/Downloads/Telegram%20Desktop/UoK/open-seo/node_modules/.pnpm/@distilled.cloud+cloudflare_63a1b3e9c5e1a1a430ac7bfc584c9819/node_modules/@distilled.cloud/cloudflare/lib/client/api.js:341:28)
+    at Array.<anonymous> (file:///C:/Users/Apple/Downloads/Telegram%20Desktop/UoK/open-seo/node_modules/.pnpm/@distilled.cloud+core@0.28.2_effect@4.0.0-beta.93/node_modules/@distilled.cloud/core/lib/client.js:454:42)
+    at GET /accounts/{account_id}/workers/scripts/{scriptName}/settings (file:///C:/Users/Apple/Downloads/Telegram%20Desktop/UoK/open-seo/node_modules/.pnpm/@distilled.cloud+core@0.28.2_effect@4.0.0-beta.93/node_modules/@distilled.cloud/core/lib/client.js:610:56)
+    at Effect.fn (file:///C:/Users/Apple/Downloads/Telegram%20Desktop/UoK/open-seo/node_modules/.pnpm/alchemy@2.0.0-beta.61_patch_b76b47327923ead7ea68c89dd244929c/node_modules/alchemy/lib/Apply.js:424:18)
+    at Effect.fn (definition) (file:///C:/Users/Apple/Downloads/Telegram%20Desktop/UoK/open-seo/node_modules/.pnpm/alchemy@2.0.0-beta.61_patch_b76b47327923ead7ea68c89dd244929c/node_modules/alchemy/lib/Cloudflare/Workers/WorkerProvider.js:1691:27)
+    at provider.update (file:///C:/Users/Apple/Downloads/Telegram%20Desktop/UoK/open-seo/node_modules/.pnpm/alchemy@2.0.0-beta.61_patch_b76b47327923ead7ea68c89dd244929c/node_modules/alchemy/lib/Apply.js:28:186)
+    at apply.resource (file:///C:/Users/Apple/Downloads/Telegram%20Desktop/UoK/open-seo/node_modules/.pnpm/alchemy@2.0.0-beta.61_patch_b76b47327923ead7ea68c89dd244929c/node_modules/alchemy/lib/Apply.js:690:13)
+    at Effect.fn (file:///C:/Users/Apple/Downloads/Telegram%20Desktop/UoK/open-seo/node_modules/.pnpm/alchemy@2.0.0-beta.61_patch_b76b47327923ead7ea68c89dd244929c/node_modules/alchemy/lib/Apply.js:46:12)
+    at Effect.fn (definition) (file:///C:/Users/Apple/Downloads/Telegram%20Desktop/UoK/open-seo/node_modules/.pnpm/alchemy@2.0.0-beta.61_patch_b76b47327923ead7ea68c89dd244929c/node_modules/alchemy/lib/Apply.js:76:28)
+    at apply (file:///C:/Users/Apple/Downloads/Telegram%20Desktop/UoK/open-seo/node_modules/.pnpm/alchemy@2.0.0-beta.61_patch_b76b47327923ead7ea68c89dd244929c/node_modules/alchemy/lib/Apply.js:64:37)
+    at Effect.fn (file:///C:/Users/Apple/Downloads/Telegram%20Desktop/UoK/open-seo/node_modules/.pnpm/alchemy@2.0.0-beta.61_patch_b76b47327923ead7ea68c89dd244929c/node_modules/alchemy/lib/Cli/commands/_shared.js:166:77)
+    at Effect.fn (definition) (file:///C:/Users/Apple/Downloads/Telegram%20Desktop/UoK/open-seo/node_modules/.pnpm/alchemy@2.0.0-beta.61_patch_b76b47327923ead7ea68c89dd244929c/node_modules/alchemy/lib/Cli/commands/deploy.js:47:33)
+
+2026-12-02T01:12:31.4206275+01:00 DEPLOY FAILED (exit 1)
