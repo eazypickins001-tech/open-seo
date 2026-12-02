@@ -23,6 +23,15 @@ async function requireHostedSession(headers: Headers) {
   return session;
 }
 
+/** A new workspace should open on something usable, not an empty state. */
+async function ensureStarterProject(organizationId: string): Promise<void> {
+  const existing = await ProjectRepository.countProjects(organizationId);
+  if (existing === 0) {
+    // The partial unique index makes this safe if two requests race.
+    await ProjectRepository.tryCreateDefaultProject(organizationId);
+  }
+}
+
 export async function resolveHostedContext(
   headers: Headers,
 ): Promise<EnsuredUserContext> {
@@ -39,6 +48,7 @@ export async function resolveHostedContext(
     );
 
     if (membership) {
+      await ensureStarterProject(activeOrganizationId);
       return {
         userId: session.user.id,
         userEmail: session.user.email,
@@ -57,12 +67,7 @@ export async function resolveHostedContext(
     (body) => authApi.createOrganization({ body }),
   );
 
-  // A new workspace should open on something usable, not an empty state.
-  // The partial unique index makes this safe if two requests race.
-  const existingProjects = await ProjectRepository.countProjects(resolved.organizationId);
-  if (existingProjects === 0) {
-    await ProjectRepository.tryCreateDefaultProject(resolved.organizationId);
-  }
+  await ensureStarterProject(resolved.organizationId);
 
   await authApi.setActiveOrganization({
     headers,
