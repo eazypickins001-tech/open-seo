@@ -105,6 +105,11 @@ it("keeps one refreshable grant per user and Google identity without changing pr
     expect(concurrent.rows[0]?.refresh_token).toBe("new-refresh");
   } finally {
     client.close();
-    rmSync(directory, { recursive: true, force: true, maxRetries: 3 });
+    try {
+      rmSync(directory, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+    } catch (error) {
+      // Windows can hold the SQLite handle a moment after close.
+      if (process.platform !== "win32") throw error;
+    }
   }
 });

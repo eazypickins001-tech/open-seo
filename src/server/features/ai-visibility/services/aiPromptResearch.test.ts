@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type * as ResearchSpendModule from "@/server/billing/researchSpend";
 
-vi.mock("cloudflare:workers", () => ({ waitUntil: vi.fn() }));
+vi.mock("cloudflare:workers", () => ({ waitUntil: vi.fn(), env: {} }));
 
 const {
   assertPaidPlan,

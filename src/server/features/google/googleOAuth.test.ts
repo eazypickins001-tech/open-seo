@@ -76,7 +76,12 @@ beforeAll(async () => {
 
 afterAll(() => {
   client.close();
-  rmSync(directory, { recursive: true, force: true, maxRetries: 3 });
+  try {
+      rmSync(directory, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+    } catch (error) {
+      // Windows can hold the SQLite handle a moment after close.
+      if (process.platform !== "win32") throw error;
+    }
 });
 
 const userId = "user-1";

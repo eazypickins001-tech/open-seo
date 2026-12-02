@@ -24,7 +24,9 @@ if (!script) throw new Error("Preview Access verification step is missing");
 
 const access = "302 https://example.cloudflareaccess.com/cdn-cgi/access/login";
 
-describe("preview Access verification", () => {
+const bashAvailable = process.platform !== "win32";
+
+describe.skipIf(!bashAvailable)("preview Access verification", () => {
   it.each([
     { responses: [access], status: 0, retries: 0 },
     { responses: ["404 ", access], status: 0, retries: 1 },

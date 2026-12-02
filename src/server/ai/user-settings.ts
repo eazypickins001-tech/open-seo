@@ -40,7 +40,7 @@ export async function saveAiSettings(
   organizationId: string,
   patch: { keyCiphertext?: string | null; researchModel?: string | null },
 ): Promise<void> {
-  const now = new Date();
+  const now = new Date().toISOString();
   const existing = await db
     .select({ organizationId: organizationAiSettings.organizationId })
     .from(organizationAiSettings)

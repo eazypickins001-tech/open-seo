@@ -584,7 +584,7 @@ export const organizationAiSettings = sqliteTable("organization_ai_settings", {
   organizationId: text("organization_id").primaryKey(),
   keyCiphertext: text("key_ciphertext"),
   researchModel: text("research_model"),
-  updatedAt: integer("updated_at", { mode: "timestamp" }).notNull(),
+  updatedAt: text("updated_at").notNull(),
 });
 
 export { dataRefreshClaims } from "./dashboard.schema";

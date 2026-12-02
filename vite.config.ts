@@ -34,6 +34,9 @@ export default defineConfig(
         plugins: [mcpWidgets()],
         test: {
           environment: "node",
+          // Windows CI and local runs are slower to open SQLite temp databases.
+          testTimeout: 30_000,
+          hookTimeout: 30_000,
           include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
           restoreMocks: true,
           clearMocks: true,
