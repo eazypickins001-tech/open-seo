@@ -29,7 +29,7 @@ describe("themeCookieDomain", () => {
     );
     expect(themeCookieDomain("evilteam.example.com", gateway)).toBeNull();
     expect(themeCookieDomain("seo.mydomain.com", gateway)).toBeNull();
-    expect(themeCookieDomain("app.openseo.so", null)).toBeNull();
+    expect(themeCookieDomain("app.getajira.online", null)).toBeNull();
   });
 });
 

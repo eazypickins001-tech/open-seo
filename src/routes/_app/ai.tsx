@@ -29,9 +29,9 @@ import { CopyButton } from "@/client/components/CopyButton";
 import { AgentList } from "@/client/features/ai-mcp/AgentList";
 import { pageHead } from "@/client/lib/pageHead";
 
-const DOCS_URL = "https://openseo.so/docs/agent-setup";
+const DOCS_URL = "https://marketlens.getajira.online/docs/agent-setup";
 
-const COACH_DOCS_URL = "https://openseo.so/docs/skills/seo-coach";
+const COACH_DOCS_URL = "https://marketlens.getajira.online/docs/skills/seo-coach";
 const LINK_CLASS =
   "text-foreground underline decoration-foreground/25 underline-offset-4 hover:decoration-foreground";
 const MUTED_LINK_CLASS =
@@ -91,7 +91,7 @@ function AiPage() {
       <div className="mx-auto max-w-7xl">
         <PageHeader
           title="Agent setup"
-          description="The most powerful way to use OpenSEO is through the AI agent you already use. Set it up once, then ask it anything."
+          description="The most powerful way to use RankLens is through the AI agent you already use. Set it up once, then ask it anything."
         />
 
         <Tabs
@@ -121,7 +121,7 @@ function AiPage() {
                       </CardTitle>
                       <CardDescription>
                         Paste the setup prompt into your agent to connect
-                        OpenSEO and install its SEO skills. It will guide you
+                        RankLens and install its SEO skills. It will guide you
                         through any manual steps.
                       </CardDescription>
                     </CardHeader>
@@ -172,7 +172,7 @@ function AiPage() {
                       </CardTitle>
                       <CardDescription>
                         Already connected? Paste the update prompt into your
-                        agent to get the latest OpenSEO skills while preserving
+                        agent to get the latest RankLens skills while preserving
                         your connection settings and personal edits.
                       </CardDescription>
                     </CardHeader>
@@ -252,7 +252,7 @@ function AiPage() {
                     className="flex flex-col gap-0.5 sm:flex-row sm:gap-3"
                   >
                     <a
-                      href={`https://openseo.so/docs/skills/${name}`}
+                      href={`https://marketlens.getajira.online/docs/skills/${name}`}
                       target="_blank"
                       rel="noreferrer"
                       className={`shrink-0 font-mono text-[13px] sm:w-48 ${LINK_CLASS}`}
@@ -275,7 +275,7 @@ const EVERY_APP_SKILLS_COMMAND = "npx skills add every-app/open-seo";
 
 /**
  * Behind Every App the agent connects to the gateway's MCP address, which
- * covers every app on it; OpenSEO serves no MCP of its own here. The skills
+ * covers every app on it; RankLens serves no MCP of its own here. The skills
  * install on their own.
  */
 function EveryAppAgentSetup() {
@@ -288,7 +288,7 @@ function EveryAppAgentSetup() {
             <h2>Connect your agent to Every App</h2>
           </CardTitle>
           <CardDescription>
-            Every App has one address for your agent, and it covers OpenSEO and
+            Every App has one address for your agent, and it covers RankLens and
             your other apps. Connect it once.
           </CardDescription>
         </CardHeader>
@@ -309,8 +309,8 @@ function EveryAppAgentSetup() {
             <h2>Install the SEO skills</h2>
           </CardTitle>
           <CardDescription>
-            Run this in a terminal to add OpenSEO's skills to your agent. They
-            use OpenSEO through your Every App connection.
+            Run this in a terminal to add RankLens's skills to your agent. They
+            use RankLens through your Every App connection.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-wrap items-center gap-x-5 gap-y-3">

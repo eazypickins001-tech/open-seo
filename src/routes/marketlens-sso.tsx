@@ -62,7 +62,7 @@ function MarketLensSsoPage() {
         title={failed ? "Could not sign you in" : "Signing you in"}
         helperText={
           failed
-            ? "OpenSEO needs an account for this address first. Sign in once, then the MarketLens link will work."
+            ? "RankLens needs an account for this address first. Sign in once, then the MarketLens link will work."
             : "One moment."
         }
       >

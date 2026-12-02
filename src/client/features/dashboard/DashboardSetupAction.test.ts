@@ -94,7 +94,7 @@ describe("DashboardSetupAction skills step", () => {
       const href = openLink.attr("href") ?? "";
       expect(href.startsWith(urlPrefix)).toBe(true);
       const prompt = decodeURIComponent(href.slice(urlPrefix.length));
-      expect(prompt).toContain("https://openseo.so/docs/skills/setup");
+      expect(prompt).toContain("https://marketlens.getajira.online/docs/skills/setup");
       expect(prompt).toContain("example.com");
 
       expect($.text()).not.toContain(otherLabel);
@@ -111,7 +111,7 @@ describe("DashboardSetupAction skills step", () => {
       const $ = renderSkillsStep({ webChats, domain: null });
       expect($("a[target='_blank']")).toHaveLength(0);
       expect($.text()).toContain("Copy prompt");
-      expect($("pre").text()).toContain("https://openseo.so/docs/skills/setup");
+      expect($("pre").text()).toContain("https://marketlens.getajira.online/docs/skills/setup");
     },
   );
 });

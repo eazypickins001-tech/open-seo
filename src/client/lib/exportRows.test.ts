@@ -44,12 +44,12 @@ describe("exportRows", () => {
       feature: "domain_overview",
       headers: ["Keyword"],
       rows: [["seo audit"]],
-      filename: "openseo.so-keywords",
+      filename: "getajira.online-keywords",
     });
 
     expect(downloadFile).toHaveBeenCalledWith(
       '"Keyword"\n"seo audit"',
-      "openseo.so-keywords.xls",
+      "getajira.online-keywords.xls",
       "text/csv",
     );
     expect(captureClientEvent).toHaveBeenCalledWith("data:export", {
