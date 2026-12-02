@@ -53,3 +53,7 @@ dist/
 
 # built by `stripe apps upload`
 deploy/stripe-app/.build/
+
+# Local deploy diagnostics
+deploy-retry-*.log
+deploy-retry-*.ps1
