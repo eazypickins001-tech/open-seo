@@ -57,3 +57,6 @@ deploy/stripe-app/.build/
 # Local deploy diagnostics
 deploy-retry-*.log
 deploy-retry-*.ps1
+
+# Generated locally by the Wrangler deploy helper; contains account resource ids.
+wrangler.selfhost.jsonc

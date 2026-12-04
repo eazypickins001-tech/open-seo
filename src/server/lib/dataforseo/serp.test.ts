@@ -205,6 +205,15 @@ describe("rank check task queue", () => {
         position: 3,
         url: "https://www.example.com/page",
         serpFeatures: ["organic"],
+        items: [
+          {
+            position: 3,
+            url: "https://www.example.com/page",
+            domain: "www.example.com",
+            title: null,
+            type: "organic",
+          },
+        ],
       },
     });
   });

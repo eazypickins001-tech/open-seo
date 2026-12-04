@@ -60,7 +60,7 @@ function queuedResults(...positions: Array<number | null>) {
     mocks.fetchRankCheckTaskResult.mockImplementationOnce(
       async (task: RankCheckTaskInput) => ({
         status: "completed",
-        result: { ...task, position, url: null, serpFeatures: [] },
+        result: { ...task, position, url: null, serpFeatures: [], items: [] },
       }),
     );
   }
@@ -92,7 +92,7 @@ beforeEach(() => {
   mocks.fetchRankCheckTaskResult.mockImplementation(
     async (task: RankCheckTaskInput) => ({
       status: "completed",
-      result: { ...task, position: null, url: null, serpFeatures: [] },
+      result: { ...task, position: null, url: null, serpFeatures: [], items: [] },
     }),
   );
   mocks.getBestPositionsForKeywords.mockResolvedValue([

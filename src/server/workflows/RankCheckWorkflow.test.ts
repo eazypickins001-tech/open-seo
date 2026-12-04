@@ -20,6 +20,11 @@ const mocks = vi.hoisted(() => ({
   captureServerEvent: vi.fn(),
   isHostedServerAuthMode: vi.fn(),
   sendCreditsExhaustedEvent: vi.fn(),
+  verifyRankRun: vi.fn(),
+}));
+
+vi.mock("@/server/features/rank-tracking/services/rankVerification", () => ({
+  verifyRankRun: mocks.verifyRankRun,
 }));
 
 vi.mock("cloudflare:workers", () => ({
@@ -129,6 +134,12 @@ function runWorkflow(
 
 beforeEach(() => {
   mocks.runQueuedCheck.mockResolvedValue({ stragglers: [], timedOut: false });
+  mocks.verifyRankRun.mockResolvedValue({
+    trusted: 0,
+    pending: 0,
+    suspect: 0,
+    wobble: 0,
+  });
 });
 
 describe("rank check workflow credit ceiling", () => {

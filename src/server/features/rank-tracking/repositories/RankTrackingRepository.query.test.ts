@@ -95,6 +95,11 @@ beforeAll(async () => {
       position INTEGER,
       url TEXT,
       serp_features TEXT,
+      provider TEXT NOT NULL DEFAULT 'dataforseo',
+      provider_confidence TEXT NOT NULL DEFAULT 'C',
+      verification_state TEXT NOT NULL DEFAULT 'trusted',
+      serp_items TEXT,
+      anomaly_reasons TEXT,
       checked_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
     CREATE UNIQUE INDEX rank_snapshots_run_keyword_device_idx
