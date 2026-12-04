@@ -100,6 +100,10 @@ beforeAll(async () => {
       verification_state TEXT NOT NULL DEFAULT 'trusted',
       serp_items TEXT,
       anomaly_reasons TEXT,
+      gsc_position REAL,
+      gsc_impressions INTEGER,
+      gsc_agreement TEXT,
+      gsc_checked_at TEXT,
       checked_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
     CREATE UNIQUE INDEX rank_snapshots_run_keyword_device_idx

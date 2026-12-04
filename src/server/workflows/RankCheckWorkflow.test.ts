@@ -21,10 +21,14 @@ const mocks = vi.hoisted(() => ({
   isHostedServerAuthMode: vi.fn(),
   sendCreditsExhaustedEvent: vi.fn(),
   verifyRankRun: vi.fn(),
+  verifyRunWithGsc: vi.fn(),
 }));
 
 vi.mock("@/server/features/rank-tracking/services/rankVerification", () => ({
   verifyRankRun: mocks.verifyRankRun,
+}));
+vi.mock("@/server/features/rank-tracking/services/gscVerification", () => ({
+  verifyRunWithGsc: mocks.verifyRunWithGsc,
 }));
 
 vi.mock("cloudflare:workers", () => ({
@@ -139,6 +143,13 @@ beforeEach(() => {
     pending: 0,
     suspect: 0,
     wobble: 0,
+  });
+  mocks.verifyRunWithGsc.mockResolvedValue({
+    skipped: true,
+    checked: 0,
+    matched: 0,
+    mismatched: 0,
+    upgraded: 0,
   });
 });
 

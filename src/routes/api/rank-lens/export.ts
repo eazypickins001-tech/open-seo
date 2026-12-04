@@ -29,6 +29,9 @@ interface ExportRow {
   checkedAt: string;
   volume: number | null;
   serpFeatures: string | null;
+  confidence: string;
+  gscAgreement: string | null;
+  gscPosition: number | null;
 }
 
 export const Route = createFileRoute("/api/rank-lens/export")({
@@ -53,6 +56,9 @@ export const Route = createFileRoute("/api/rank-lens/export")({
             checkedAt: rankSnapshots.checkedAt,
             volume: rankTrackingKeywords.searchVolume,
             serpFeatures: rankSnapshots.serpFeatures,
+            confidence: rankSnapshots.providerConfidence,
+            gscAgreement: rankSnapshots.gscAgreement,
+            gscPosition: rankSnapshots.gscPosition,
           })
           .from(rankSnapshots)
           .innerJoin(
@@ -98,8 +104,10 @@ export const Route = createFileRoute("/api/rank-lens/export")({
           position: row.position,
           url: row.url,
           capturedAt: row.checkedAt,
-          confidence: "C",
+          confidence: row.confidence,
           verificationState: "trusted",
+          gscAgreement: row.gscAgreement,
+          gscPosition: row.gscPosition,
           serpFeatures: row.serpFeatures ? (JSON.parse(row.serpFeatures) as string[]) : [],
         }));
 

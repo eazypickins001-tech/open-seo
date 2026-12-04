@@ -1,6 +1,7 @@
 import { createFileRoute, Outlet, useParams } from "@tanstack/react-router";
 import { BackLink, PageHeader } from "@/client/components/PageHeader";
 import { pageHead } from "@/client/lib/pageHead";
+import { GscVerificationNudge } from "@/client/features/rank-tracking/GscVerificationNudge";
 
 export const Route = createFileRoute("/_app/p/$projectId/rank-tracking")({
   head: () => pageHead("Rank Tracking"),
@@ -25,6 +26,8 @@ function RankTrackingLayout() {
             ) : undefined
           }
         />
+
+        {projectId ? <GscVerificationNudge projectId={projectId} /> : null}
 
         <Outlet />
       </div>

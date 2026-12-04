@@ -430,6 +430,10 @@ export const rankSnapshots = pgTable(
     verificationState: text("verification_state").notNull().default("trusted"),
     serpItems: text("serp_items"),
     anomalyReasons: text("anomaly_reasons"),
+    gscPosition: real("gsc_position"),
+    gscImpressions: integer("gsc_impressions"),
+    gscAgreement: text("gsc_agreement"),
+    gscCheckedAt: text("gsc_checked_at"),
     checkedAt: timestampColumn("checked_at").notNull().default(isoNow),
   },
   (table) => [

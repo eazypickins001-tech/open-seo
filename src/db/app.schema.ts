@@ -437,6 +437,11 @@ export const rankSnapshots = sqliteTable(
     verificationState: text("verification_state").notNull().default("trusted"),
     serpItems: text("serp_items"), // JSON array of top organic items
     anomalyReasons: text("anomaly_reasons"), // JSON array of anomaly codes
+    /** Search Console cross-check, the strongest ground truth we have. */
+    gscPosition: real("gsc_position"),
+    gscImpressions: integer("gsc_impressions"),
+    gscAgreement: text("gsc_agreement"),
+    gscCheckedAt: text("gsc_checked_at"),
     checkedAt: text("checked_at")
       .notNull()
       .default(sql`(current_timestamp)`),

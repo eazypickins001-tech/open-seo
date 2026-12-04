@@ -19,6 +19,7 @@ import {
 } from "@/server/workflows/rankCheckRetries";
 import { resolveRunGotoUrls } from "@/server/workflows/rankCheckGotoUrls";
 import { verifyRankRun } from "@/server/features/rank-tracking/services/rankVerification";
+import { verifyRunWithGsc } from "@/server/features/rank-tracking/services/gscVerification";
 import { pgStep } from "@/server/workflows/pgStep";
 import { createDataforseoClient } from "@/server/lib/dataforseo";
 import { captureServerEvent } from "@/server/lib/posthog";
@@ -445,6 +446,19 @@ export class RankCheckWorkflow extends WorkflowEntrypoint<
       } catch (error) {
         // Stored ranks remain usable; the run is still finalized.
         console.warn(`[rank-check] ${runId} verification failed: ${describeError(error)}`);
+      }
+
+      try {
+        const gsc = await pgStep(step, "verify-gsc", FREE_STEP_CONFIG, () =>
+          verifyRunWithGsc({ runId, projectId }),
+        );
+        if (!gsc.skipped) {
+          console.log(
+            `[rank-check] ${runId} gsc checked=${gsc.checked} matched=${gsc.matched} mismatched=${gsc.mismatched} upgraded=${gsc.upgraded}`,
+          );
+        }
+      } catch (error) {
+        console.warn(`[rank-check] ${runId} GSC verification failed: ${describeError(error)}`);
       }
 
       await pgStep(step, "finalize", FREE_STEP_CONFIG, async () =>
