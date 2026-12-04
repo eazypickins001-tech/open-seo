@@ -431,6 +431,12 @@ export const rankSnapshots = sqliteTable(
     position: integer("position"), // null = not found in top 20
     url: text("url"),
     serpFeatures: text("serp_features"), // JSON array of feature type strings
+    // Provenance and trust. Defaults keep historical rows readable.
+    provider: text("provider").notNull().default("dataforseo"),
+    providerConfidence: text("provider_confidence").notNull().default("C"),
+    verificationState: text("verification_state").notNull().default("trusted"),
+    serpItems: text("serp_items"), // JSON array of top organic items
+    anomalyReasons: text("anomaly_reasons"), // JSON array of anomaly codes
     checkedAt: text("checked_at")
       .notNull()
       .default(sql`(current_timestamp)`),
@@ -585,6 +591,29 @@ export const organizationAiSettings = sqliteTable("organization_ai_settings", {
   keyCiphertext: text("key_ciphertext"),
   researchModel: text("research_model"),
   updatedAt: text("updated_at").notNull(),
+});
+
+
+/** Google policy/algorithm changes worth telling the operator about. */
+export const searchLandscapeEvents = sqliteTable("search_landscape_events", {
+  id: text("id").primaryKey(),
+  source: text("source").notNull(),
+  kind: text("kind").notNull(),
+  title: text("title").notNull(),
+  summary: text("summary"),
+  url: text("url"),
+  noticeDays: integer("notice_days"),
+  startsAt: text("starts_at"),
+  endsAt: text("ends_at"),
+  createdAt: text("created_at").notNull().default(sql`(current_timestamp)`),
+});
+
+/** Last seen hash per watched Google page, so a change is reported once. */
+export const searchLandscapeSources = sqliteTable("search_landscape_sources", {
+  source: text("source").primaryKey(),
+  contentHash: text("content_hash").notNull(),
+  checkedAt: text("checked_at").notNull(),
+  lastChangedAt: text("last_changed_at"),
 });
 
 export { dataRefreshClaims } from "./dashboard.schema";

@@ -169,6 +169,11 @@ export async function upsertSnapshots(
           position: snapshot.position,
           url: snapshot.url,
           serpFeatures: snapshot.serpFeatures,
+          provider: snapshot.provider,
+          serpItems: snapshot.serpItems,
+          providerConfidence: "C",
+          verificationState: "trusted",
+          anomalyReasons: null,
         },
       }),
   );

@@ -45,9 +45,11 @@ import { Route as AppPProjectIdRouteRouteImport } from './routes/_app/p/$project
 import { Route as AppSettingsIndexRouteImport } from './routes/_app/settings/index'
 import { Route as AppSettingsOrganizationRouteImport } from './routes/_app/settings/organization'
 import { Route as AuthenticatedOnboardingIndexRouteImport } from './routes/_authenticated.onboarding.index'
+import { Route as ApiAdminLandscapeRouteImport } from './routes/api/admin/landscape'
 import { Route as ApiAiVisibilityExportRouteImport } from './routes/api/ai-visibility/export'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiAutumnSplatRouteImport } from './routes/api/autumn/$'
+import { Route as ApiRankLensExportRouteImport } from './routes/api/rank-lens/export'
 import { Route as ETokenIndexRouteImport } from './routes/e/$token/index'
 import { Route as ETokenWidgetRouteImport } from './routes/e/$token/$widget'
 import { Route as ETokenDataRouteImport } from './routes/e/$token/data'
@@ -270,6 +272,11 @@ const AuthenticatedOnboardingIndexRoute =
     path: '/onboarding/',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const ApiAdminLandscapeRoute = ApiAdminLandscapeRouteImport.update({
+  id: '/api/admin/landscape',
+  path: '/api/admin/landscape',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAiVisibilityExportRoute = ApiAiVisibilityExportRouteImport.update({
   id: '/api/ai-visibility/export',
   path: '/api/ai-visibility/export',
@@ -283,6 +290,11 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 const ApiAutumnSplatRoute = ApiAutumnSplatRouteImport.update({
   id: '/api/autumn/$',
   path: '/api/autumn/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiRankLensExportRoute = ApiRankLensExportRouteImport.update({
+  id: '/api/rank-lens/export',
+  path: '/api/rank-lens/export',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ETokenIndexRoute = ETokenIndexRouteImport.update({
@@ -538,9 +550,11 @@ export interface FileRoutesByFullPath {
   '/help/dataforseo-api-key': typeof AppHelpDataforseoApiKeyRoute
   '/help/openrouter-api-key': typeof AppHelpOpenrouterApiKeyRoute
   '/settings/organization': typeof AppSettingsOrganizationRoute
+  '/api/admin/landscape': typeof ApiAdminLandscapeRoute
   '/api/ai-visibility/export': typeof ApiAiVisibilityExportRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/autumn/$': typeof ApiAutumnSplatRoute
+  '/api/rank-lens/export': typeof ApiRankLensExportRoute
   '/e/$token/$widget': typeof ETokenWidgetRoute
   '/e/$token/data': typeof ETokenDataRoute
   '/report-map/$grant/copyright': typeof ReportMapGrantCopyrightRoute
@@ -614,9 +628,11 @@ export interface FileRoutesByTo {
   '/help/dataforseo-api-key': typeof AppHelpDataforseoApiKeyRoute
   '/help/openrouter-api-key': typeof AppHelpOpenrouterApiKeyRoute
   '/settings/organization': typeof AppSettingsOrganizationRoute
+  '/api/admin/landscape': typeof ApiAdminLandscapeRoute
   '/api/ai-visibility/export': typeof ApiAiVisibilityExportRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/autumn/$': typeof ApiAutumnSplatRoute
+  '/api/rank-lens/export': typeof ApiRankLensExportRoute
   '/e/$token/$widget': typeof ETokenWidgetRoute
   '/e/$token/data': typeof ETokenDataRoute
   '/report-map/$grant/copyright': typeof ReportMapGrantCopyrightRoute
@@ -692,9 +708,11 @@ export interface FileRoutesById {
   '/_app/help/dataforseo-api-key': typeof AppHelpDataforseoApiKeyRoute
   '/_app/help/openrouter-api-key': typeof AppHelpOpenrouterApiKeyRoute
   '/_app/settings/organization': typeof AppSettingsOrganizationRoute
+  '/api/admin/landscape': typeof ApiAdminLandscapeRoute
   '/api/ai-visibility/export': typeof ApiAiVisibilityExportRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/autumn/$': typeof ApiAutumnSplatRoute
+  '/api/rank-lens/export': typeof ApiRankLensExportRoute
   '/e/$token/$widget': typeof ETokenWidgetRoute
   '/e/$token/data': typeof ETokenDataRoute
   '/report-map/$grant/copyright': typeof ReportMapGrantCopyrightRoute
@@ -772,9 +790,11 @@ export interface FileRouteTypes {
     | '/help/dataforseo-api-key'
     | '/help/openrouter-api-key'
     | '/settings/organization'
+    | '/api/admin/landscape'
     | '/api/ai-visibility/export'
     | '/api/auth/$'
     | '/api/autumn/$'
+    | '/api/rank-lens/export'
     | '/e/$token/$widget'
     | '/e/$token/data'
     | '/report-map/$grant/copyright'
@@ -848,9 +868,11 @@ export interface FileRouteTypes {
     | '/help/dataforseo-api-key'
     | '/help/openrouter-api-key'
     | '/settings/organization'
+    | '/api/admin/landscape'
     | '/api/ai-visibility/export'
     | '/api/auth/$'
     | '/api/autumn/$'
+    | '/api/rank-lens/export'
     | '/e/$token/$widget'
     | '/e/$token/data'
     | '/report-map/$grant/copyright'
@@ -925,9 +947,11 @@ export interface FileRouteTypes {
     | '/_app/help/dataforseo-api-key'
     | '/_app/help/openrouter-api-key'
     | '/_app/settings/organization'
+    | '/api/admin/landscape'
     | '/api/ai-visibility/export'
     | '/api/auth/$'
     | '/api/autumn/$'
+    | '/api/rank-lens/export'
     | '/e/$token/$widget'
     | '/e/$token/data'
     | '/report-map/$grant/copyright'
@@ -992,9 +1016,11 @@ export interface RootRouteChildren {
   ApiSignUpStatusRoute: typeof ApiSignUpStatusRoute
   RReportIdRoute: typeof RReportIdRoute
   StripeProjectsLoginRoute: typeof StripeProjectsLoginRoute
+  ApiAdminLandscapeRoute: typeof ApiAdminLandscapeRoute
   ApiAiVisibilityExportRoute: typeof ApiAiVisibilityExportRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiAutumnSplatRoute: typeof ApiAutumnSplatRoute
+  ApiRankLensExportRoute: typeof ApiRankLensExportRoute
   ETokenWidgetRoute: typeof ETokenWidgetRoute
   ETokenDataRoute: typeof ETokenDataRoute
   ReportMapGrantCopyrightRoute: typeof ReportMapGrantCopyrightRoute
@@ -1262,6 +1288,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOnboardingIndexRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/api/admin/landscape': {
+      id: '/api/admin/landscape'
+      path: '/api/admin/landscape'
+      fullPath: '/api/admin/landscape'
+      preLoaderRoute: typeof ApiAdminLandscapeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/ai-visibility/export': {
       id: '/api/ai-visibility/export'
       path: '/api/ai-visibility/export'
@@ -1281,6 +1314,13 @@ declare module '@tanstack/react-router' {
       path: '/api/autumn/$'
       fullPath: '/api/autumn/$'
       preLoaderRoute: typeof ApiAutumnSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/rank-lens/export': {
+      id: '/api/rank-lens/export'
+      path: '/api/rank-lens/export'
+      fullPath: '/api/rank-lens/export'
+      preLoaderRoute: typeof ApiRankLensExportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/e/$token/': {
@@ -1777,9 +1817,11 @@ const rootRouteChildren: RootRouteChildren = {
   ApiSignUpStatusRoute: ApiSignUpStatusRoute,
   RReportIdRoute: RReportIdRoute,
   StripeProjectsLoginRoute: StripeProjectsLoginRoute,
+  ApiAdminLandscapeRoute: ApiAdminLandscapeRoute,
   ApiAiVisibilityExportRoute: ApiAiVisibilityExportRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiAutumnSplatRoute: ApiAutumnSplatRoute,
+  ApiRankLensExportRoute: ApiRankLensExportRoute,
   ETokenWidgetRoute: ETokenWidgetRoute,
   ETokenDataRoute: ETokenDataRoute,
   ReportMapGrantCopyrightRoute: ReportMapGrantCopyrightRoute,

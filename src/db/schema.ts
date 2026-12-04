@@ -121,6 +121,8 @@ export const {
   backlinkSnapshots,
   dataRefreshClaims,
   organizationAiSettings,
+  searchLandscapeEvents,
+  searchLandscapeSources,
   crawlerCredentials,
   projectContextSections,
   projectCompetitors,

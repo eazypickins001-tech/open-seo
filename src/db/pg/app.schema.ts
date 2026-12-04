@@ -425,6 +425,11 @@ export const rankSnapshots = pgTable(
     position: integer("position"), // null = not found in top 20
     url: text("url"),
     serpFeatures: text("serp_features"), // JSON array of feature type strings
+    provider: text("provider").notNull().default("dataforseo"),
+    providerConfidence: text("provider_confidence").notNull().default("C"),
+    verificationState: text("verification_state").notNull().default("trusted"),
+    serpItems: text("serp_items"),
+    anomalyReasons: text("anomaly_reasons"),
     checkedAt: timestampColumn("checked_at").notNull().default(isoNow),
   },
   (table) => [
@@ -566,6 +571,27 @@ export const organizationAiSettings = pgTable("organization_ai_settings", {
   keyCiphertext: text("key_ciphertext"),
   researchModel: text("research_model"),
   updatedAt: timestampColumn("updated_at").notNull(),
+});
+
+
+export const searchLandscapeEvents = pgTable("search_landscape_events", {
+  id: text("id").primaryKey(),
+  source: text("source").notNull(),
+  kind: text("kind").notNull(),
+  title: text("title").notNull(),
+  summary: text("summary"),
+  url: text("url"),
+  noticeDays: integer("notice_days"),
+  startsAt: text("starts_at"),
+  endsAt: text("ends_at"),
+  createdAt: timestampColumn("created_at").notNull().default(isoNow),
+});
+
+export const searchLandscapeSources = pgTable("search_landscape_sources", {
+  source: text("source").primaryKey(),
+  contentHash: text("content_hash").notNull(),
+  checkedAt: text("checked_at").notNull(),
+  lastChangedAt: text("last_changed_at"),
 });
 
 // Cross-request refresh claims survive Worker instances and prevent duplicate spend.

@@ -144,12 +144,22 @@ export async function fetchLiveSerp(
   };
 }
 
+export interface SerpItemSummary {
+  position: number | null;
+  url: string | null;
+  domain: string | null;
+  title: string | null;
+  type: string;
+}
+
 export interface RankCheckResult {
   keywordId: string;
   keyword: string;
   position: number | null;
   url: string | null;
   serpFeatures: string[];
+  /** Top organic items, so a run can be audited and its trust checked. */
+  items: SerpItemSummary[];
 }
 
 function buildRankCheckResult(
@@ -174,6 +184,16 @@ function buildRankCheckResult(
       : null,
     url: organicMatch?.url ?? null,
     serpFeatures: [...new Set(items.map((item) => item.type).filter(Boolean))],
+    items: items
+      .filter((item) => item.type === "organic" && item.url != null)
+      .map((item) => ({
+        position: item.rank_group ?? item.rank_absolute ?? null,
+        url: item.url ?? null,
+        domain: item.domain ?? null,
+        title: item.title ?? null,
+        type: item.type,
+      }))
+      .slice(0, 10),
   };
 }
 

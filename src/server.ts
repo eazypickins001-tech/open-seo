@@ -341,6 +341,17 @@ export default {
           console.error("[cron] Account deletion run failed:", err);
         }
       }
+
+      try {
+        const { runLandscapeWatch } = await import(
+          "@/server/features/search-landscape/landscapeWatch"
+        );
+        const events = await runLandscapeWatch();
+        if (events.length > 0) console.log("[landscape] detected changes", events);
+      } catch (err) {
+        console.error("[cron] Landscape watch failed:", err);
+      }
+
       return;
     }
 

@@ -36,6 +36,8 @@ export function mapResultsToSnapshotRows(
     url: r.url,
     serpFeatures:
       r.serpFeatures.length > 0 ? JSON.stringify(r.serpFeatures) : null,
+    provider: "dataforseo",
+    serpItems: r.items.length > 0 ? JSON.stringify(r.items) : null,
   }));
 }
 

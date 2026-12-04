@@ -18,6 +18,7 @@ import {
   retryRankChecks,
 } from "@/server/workflows/rankCheckRetries";
 import { resolveRunGotoUrls } from "@/server/workflows/rankCheckGotoUrls";
+import { verifyRankRun } from "@/server/features/rank-tracking/services/rankVerification";
 import { pgStep } from "@/server/workflows/pgStep";
 import { createDataforseoClient } from "@/server/lib/dataforseo";
 import { captureServerEvent } from "@/server/lib/posthog";
@@ -432,6 +433,18 @@ export class RankCheckWorkflow extends WorkflowEntrypoint<
         console.warn(
           `[rank-check] ${runId} goto URLs not resolved: ${describeError(error)}`,
         );
+      }
+
+      try {
+        const quality = await pgStep(step, "verify-serp-quality", FREE_STEP_CONFIG, () =>
+          verifyRankRun(runId),
+        );
+        console.log(
+          `[rank-check] ${runId} quality trusted=${quality.trusted} pending=${quality.pending} suspect=${quality.suspect} wobble=${quality.wobble}`,
+        );
+      } catch (error) {
+        // Stored ranks remain usable; the run is still finalized.
+        console.warn(`[rank-check] ${runId} verification failed: ${describeError(error)}`);
       }
 
       await pgStep(step, "finalize", FREE_STEP_CONFIG, async () =>
