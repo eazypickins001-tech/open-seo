@@ -8,6 +8,7 @@ import { PageLoading } from "@/client/components/Spinner";
 import { getLastProjectId } from "@/client/lib/active-project";
 import { AuthenticatedAppLayout } from "@/client/layout/AppShell";
 import { useOnboardingRedirect } from "@/client/features/onboarding/useOnboardingRedirect";
+import { GoogleUpdateBanner } from "@/client/features/rank-tracking/GoogleUpdateBanner";
 
 export const Route = createFileRoute("/_app")({
   component: AppRouteLayout,
@@ -46,12 +47,15 @@ function AppRouteLayout() {
       projectId={projectId}
       ready={ready}
       banner={
-        authGate.isHostedMode ? (
-          <>
-            <TermsUpdateBanner />
-            {projectId ? <FreePlanBanner /> : null}
-          </>
-        ) : undefined
+        <>
+          <GoogleUpdateBanner />
+          {authGate.isHostedMode ? (
+            <>
+              <TermsUpdateBanner />
+              {projectId ? <FreePlanBanner /> : null}
+            </>
+          ) : null}
+        </>
       }
     >
       <Outlet />

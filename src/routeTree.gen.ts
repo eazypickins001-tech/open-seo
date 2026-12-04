@@ -50,6 +50,7 @@ import { Route as ApiAiVisibilityExportRouteImport } from './routes/api/ai-visib
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiAutumnSplatRouteImport } from './routes/api/autumn/$'
 import { Route as ApiRankLensExportRouteImport } from './routes/api/rank-lens/export'
+import { Route as ApiSearchLandscapeStatusRouteImport } from './routes/api/search-landscape/status'
 import { Route as ETokenIndexRouteImport } from './routes/e/$token/index'
 import { Route as ETokenWidgetRouteImport } from './routes/e/$token/$widget'
 import { Route as ETokenDataRouteImport } from './routes/e/$token/data'
@@ -297,6 +298,12 @@ const ApiRankLensExportRoute = ApiRankLensExportRouteImport.update({
   path: '/api/rank-lens/export',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiSearchLandscapeStatusRoute =
+  ApiSearchLandscapeStatusRouteImport.update({
+    id: '/api/search-landscape/status',
+    path: '/api/search-landscape/status',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ETokenIndexRoute = ETokenIndexRouteImport.update({
   id: '/e/$token/',
   path: '/e/$token/',
@@ -555,6 +562,7 @@ export interface FileRoutesByFullPath {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/autumn/$': typeof ApiAutumnSplatRoute
   '/api/rank-lens/export': typeof ApiRankLensExportRoute
+  '/api/search-landscape/status': typeof ApiSearchLandscapeStatusRoute
   '/e/$token/$widget': typeof ETokenWidgetRoute
   '/e/$token/data': typeof ETokenDataRoute
   '/report-map/$grant/copyright': typeof ReportMapGrantCopyrightRoute
@@ -633,6 +641,7 @@ export interface FileRoutesByTo {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/autumn/$': typeof ApiAutumnSplatRoute
   '/api/rank-lens/export': typeof ApiRankLensExportRoute
+  '/api/search-landscape/status': typeof ApiSearchLandscapeStatusRoute
   '/e/$token/$widget': typeof ETokenWidgetRoute
   '/e/$token/data': typeof ETokenDataRoute
   '/report-map/$grant/copyright': typeof ReportMapGrantCopyrightRoute
@@ -713,6 +722,7 @@ export interface FileRoutesById {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/autumn/$': typeof ApiAutumnSplatRoute
   '/api/rank-lens/export': typeof ApiRankLensExportRoute
+  '/api/search-landscape/status': typeof ApiSearchLandscapeStatusRoute
   '/e/$token/$widget': typeof ETokenWidgetRoute
   '/e/$token/data': typeof ETokenDataRoute
   '/report-map/$grant/copyright': typeof ReportMapGrantCopyrightRoute
@@ -795,6 +805,7 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/api/autumn/$'
     | '/api/rank-lens/export'
+    | '/api/search-landscape/status'
     | '/e/$token/$widget'
     | '/e/$token/data'
     | '/report-map/$grant/copyright'
@@ -873,6 +884,7 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/api/autumn/$'
     | '/api/rank-lens/export'
+    | '/api/search-landscape/status'
     | '/e/$token/$widget'
     | '/e/$token/data'
     | '/report-map/$grant/copyright'
@@ -952,6 +964,7 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/api/autumn/$'
     | '/api/rank-lens/export'
+    | '/api/search-landscape/status'
     | '/e/$token/$widget'
     | '/e/$token/data'
     | '/report-map/$grant/copyright'
@@ -1021,6 +1034,7 @@ export interface RootRouteChildren {
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiAutumnSplatRoute: typeof ApiAutumnSplatRoute
   ApiRankLensExportRoute: typeof ApiRankLensExportRoute
+  ApiSearchLandscapeStatusRoute: typeof ApiSearchLandscapeStatusRoute
   ETokenWidgetRoute: typeof ETokenWidgetRoute
   ETokenDataRoute: typeof ETokenDataRoute
   ReportMapGrantCopyrightRoute: typeof ReportMapGrantCopyrightRoute
@@ -1321,6 +1335,13 @@ declare module '@tanstack/react-router' {
       path: '/api/rank-lens/export'
       fullPath: '/api/rank-lens/export'
       preLoaderRoute: typeof ApiRankLensExportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/search-landscape/status': {
+      id: '/api/search-landscape/status'
+      path: '/api/search-landscape/status'
+      fullPath: '/api/search-landscape/status'
+      preLoaderRoute: typeof ApiSearchLandscapeStatusRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/e/$token/': {
@@ -1822,6 +1843,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiAutumnSplatRoute: ApiAutumnSplatRoute,
   ApiRankLensExportRoute: ApiRankLensExportRoute,
+  ApiSearchLandscapeStatusRoute: ApiSearchLandscapeStatusRoute,
   ETokenWidgetRoute: ETokenWidgetRoute,
   ETokenDataRoute: ETokenDataRoute,
   ReportMapGrantCopyrightRoute: ReportMapGrantCopyrightRoute,

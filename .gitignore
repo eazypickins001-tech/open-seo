@@ -60,3 +60,4 @@ deploy-retry-*.ps1
 
 # Generated locally by the Wrangler deploy helper; contains account resource ids.
 wrangler.selfhost.jsonc
+.wrangler-selfhost.generated.jsonc
