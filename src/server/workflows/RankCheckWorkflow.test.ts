@@ -22,6 +22,7 @@ const mocks = vi.hoisted(() => ({
   sendCreditsExhaustedEvent: vi.fn(),
   verifyRankRun: vi.fn(),
   verifyRunWithGsc: vi.fn(),
+  organizationDataforseoKey: vi.fn(),
 }));
 
 vi.mock("@/server/features/rank-tracking/services/rankVerification", () => ({
@@ -29,6 +30,9 @@ vi.mock("@/server/features/rank-tracking/services/rankVerification", () => ({
 }));
 vi.mock("@/server/features/rank-tracking/services/gscVerification", () => ({
   verifyRunWithGsc: mocks.verifyRunWithGsc,
+}));
+vi.mock("@/server/serp/serp-settings", () => ({
+  organizationDataforseoKey: mocks.organizationDataforseoKey,
 }));
 
 vi.mock("cloudflare:workers", () => ({
@@ -144,6 +148,7 @@ beforeEach(() => {
     suspect: 0,
     wobble: 0,
   });
+  mocks.organizationDataforseoKey.mockResolvedValue(null);
   mocks.verifyRunWithGsc.mockResolvedValue({
     skipped: true,
     checked: 0,

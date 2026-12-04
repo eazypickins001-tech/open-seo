@@ -599,6 +599,14 @@ export const organizationAiSettings = sqliteTable("organization_ai_settings", {
 });
 
 
+/** Per-workspace SERP credentials for heavy users who bring their own key. */
+export const organizationSerpSettings = sqliteTable("organization_serp_settings", {
+  organizationId: text("organization_id").primaryKey(),
+  provider: text("provider").notNull().default("dataforseo"),
+  keyCiphertext: text("key_ciphertext"),
+  updatedAt: text("updated_at").notNull(),
+});
+
 /** Google policy/algorithm changes worth telling the operator about. */
 export const searchLandscapeEvents = sqliteTable("search_landscape_events", {
   id: text("id").primaryKey(),

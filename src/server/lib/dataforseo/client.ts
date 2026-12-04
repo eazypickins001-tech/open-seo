@@ -376,6 +376,11 @@ async function meterDataforseoCalls<T>(
   creditFeature: CreditFeature,
 ): Promise<PromiseSettledResult<T>[]> {
   if (executes.length === 0) return [];
+  if (customer.byok) {
+    return Promise.allSettled(
+      executes.map(async (execute) => (await execute()).data),
+    );
+  }
   const isHostedMode = await isHostedServerAuthMode();
 
   if (!isHostedMode) {

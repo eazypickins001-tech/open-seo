@@ -20,6 +20,8 @@ export type BillingCustomerContext = Pick<
   "organizationId" | "userEmail" | "userId"
 > & {
   projectId?: string;
+  /** The workspace uses its own provider key, so skip usage-credit billing. */
+  byok?: boolean;
 };
 
 // Existence is monotonic and the Autumn customer id is always the org id we

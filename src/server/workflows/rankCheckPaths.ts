@@ -47,6 +47,8 @@ export interface CheckContext {
   devices: RankTrackingConfig["devices"];
   serpDepth: number;
   domain: string;
+  /** The workspace's own DataForSEO key, when it brought one. */
+  dataforseoApiKey?: string;
   locationCode: number;
   languageCode: string;
   locationName?: string;
@@ -155,6 +157,7 @@ async function fetchQueuedRound(
             keywordId: task.keywordId,
             keyword: task.keyword,
             targetDomain: ctx.domain,
+            apiKey: ctx.dataforseoApiKey,
           }),
         ),
       ),
@@ -228,6 +231,7 @@ export async function runQueuedTasks(
             languageCode: ctx.languageCode,
             locationName: ctx.locationName,
             depth: ctx.serpDepth,
+            apiKey: ctx.dataforseoApiKey,
           }),
         )),
       );

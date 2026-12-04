@@ -35,6 +35,7 @@ import { Route as ApiAiSettingsRouteImport } from './routes/api/ai-settings'
 import { Route as ApiCspReportRouteImport } from './routes/api/csp-report'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ApiPrivacyRegionRouteImport } from './routes/api/privacy-region'
+import { Route as ApiSerpSettingsRouteImport } from './routes/api/serp-settings'
 import { Route as ApiSignUpStatusRouteImport } from './routes/api/sign-up-status'
 import { Route as RReportIdRouteImport } from './routes/r/$reportId'
 import { Route as StripeProjectsLoginRouteImport } from './routes/stripe-projects.login'
@@ -220,6 +221,11 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
 const ApiPrivacyRegionRoute = ApiPrivacyRegionRouteImport.update({
   id: '/api/privacy-region',
   path: '/api/privacy-region',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSerpSettingsRoute = ApiSerpSettingsRouteImport.update({
+  id: '/api/serp-settings',
+  path: '/api/serp-settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiSignUpStatusRoute = ApiSignUpStatusRouteImport.update({
@@ -549,6 +555,7 @@ export interface FileRoutesByFullPath {
   '/api/csp-report': typeof ApiCspReportRoute
   '/api/health': typeof ApiHealthRoute
   '/api/privacy-region': typeof ApiPrivacyRegionRoute
+  '/api/serp-settings': typeof ApiSerpSettingsRoute
   '/api/sign-up-status': typeof ApiSignUpStatusRoute
   '/r/$reportId': typeof RReportIdRoute
   '/stripe-projects/login': typeof StripeProjectsLoginRoute
@@ -629,6 +636,7 @@ export interface FileRoutesByTo {
   '/api/csp-report': typeof ApiCspReportRoute
   '/api/health': typeof ApiHealthRoute
   '/api/privacy-region': typeof ApiPrivacyRegionRoute
+  '/api/serp-settings': typeof ApiSerpSettingsRoute
   '/api/sign-up-status': typeof ApiSignUpStatusRoute
   '/r/$reportId': typeof RReportIdRoute
   '/stripe-projects/login': typeof StripeProjectsLoginRoute
@@ -708,6 +716,7 @@ export interface FileRoutesById {
   '/api/csp-report': typeof ApiCspReportRoute
   '/api/health': typeof ApiHealthRoute
   '/api/privacy-region': typeof ApiPrivacyRegionRoute
+  '/api/serp-settings': typeof ApiSerpSettingsRoute
   '/api/sign-up-status': typeof ApiSignUpStatusRoute
   '/r/$reportId': typeof RReportIdRoute
   '/stripe-projects/login': typeof StripeProjectsLoginRoute
@@ -792,6 +801,7 @@ export interface FileRouteTypes {
     | '/api/csp-report'
     | '/api/health'
     | '/api/privacy-region'
+    | '/api/serp-settings'
     | '/api/sign-up-status'
     | '/r/$reportId'
     | '/stripe-projects/login'
@@ -872,6 +882,7 @@ export interface FileRouteTypes {
     | '/api/csp-report'
     | '/api/health'
     | '/api/privacy-region'
+    | '/api/serp-settings'
     | '/api/sign-up-status'
     | '/r/$reportId'
     | '/stripe-projects/login'
@@ -950,6 +961,7 @@ export interface FileRouteTypes {
     | '/api/csp-report'
     | '/api/health'
     | '/api/privacy-region'
+    | '/api/serp-settings'
     | '/api/sign-up-status'
     | '/r/$reportId'
     | '/stripe-projects/login'
@@ -1026,6 +1038,7 @@ export interface RootRouteChildren {
   ApiCspReportRoute: typeof ApiCspReportRoute
   ApiHealthRoute: typeof ApiHealthRoute
   ApiPrivacyRegionRoute: typeof ApiPrivacyRegionRoute
+  ApiSerpSettingsRoute: typeof ApiSerpSettingsRoute
   ApiSignUpStatusRoute: typeof ApiSignUpStatusRoute
   RReportIdRoute: typeof RReportIdRoute
   StripeProjectsLoginRoute: typeof StripeProjectsLoginRoute
@@ -1230,6 +1243,13 @@ declare module '@tanstack/react-router' {
       path: '/api/privacy-region'
       fullPath: '/api/privacy-region'
       preLoaderRoute: typeof ApiPrivacyRegionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/serp-settings': {
+      id: '/api/serp-settings'
+      path: '/api/serp-settings'
+      fullPath: '/api/serp-settings'
+      preLoaderRoute: typeof ApiSerpSettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/sign-up-status': {
@@ -1835,6 +1855,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiCspReportRoute: ApiCspReportRoute,
   ApiHealthRoute: ApiHealthRoute,
   ApiPrivacyRegionRoute: ApiPrivacyRegionRoute,
+  ApiSerpSettingsRoute: ApiSerpSettingsRoute,
   ApiSignUpStatusRoute: ApiSignUpStatusRoute,
   RReportIdRoute: RReportIdRoute,
   StripeProjectsLoginRoute: StripeProjectsLoginRoute,

@@ -134,9 +134,16 @@ function asDataforseoTimeoutError(error: unknown, url: RequestInfo): unknown {
 function createAuthenticatedFetch(
   classify?: DataforseoErrorClassifier,
   maxServerErrorRetries = DATAFORSEO_MAX_RETRIES,
+  apiKey?: string,
 ) {
   return async (url: RequestInfo, init?: RequestInit): Promise<Response> => {
-    const providerFetch = await getDataforseoFetch();
+    const providerFetch = apiKey
+      ? (input: RequestInfo, requestInit?: RequestInit) => {
+          const headers = new Headers(requestInit?.headers);
+          headers.set("Authorization", `Basic ${apiKey}`);
+          return fetch(input, { ...requestInit, headers });
+        }
+      : await getDataforseoFetch();
     // Resolve the signal once so retries share the overall request timeout
     // rather than restarting a fresh 60s budget on each attempt.
     const signal =
@@ -230,6 +237,8 @@ type DataforseoRequestOptions = {
   /** The sandbox host validates requests like production at zero cost. */
   baseUrl?: string;
   signal?: AbortSignal;
+  /** Use a workspace's own DataForSEO key instead of the deployment key. */
+  apiKey?: string;
 };
 
 async function requestDataforseo<TTask extends DataforseoTaskLike>(
@@ -241,6 +250,7 @@ async function requestDataforseo<TTask extends DataforseoTaskLike>(
   const doFetch = createAuthenticatedFetch(
     options.classify,
     options.maxServerErrorRetries,
+    options.apiKey,
   );
   const url = `${options.baseUrl ?? API_BASE}${path}`;
   const response = await doFetch(url, {
@@ -299,6 +309,7 @@ export function dataforseoPostResponse(
   const doFetch = createAuthenticatedFetch(
     options.classify,
     options.maxServerErrorRetries,
+    options.apiKey,
   );
   return doFetch(`${API_BASE}${path}`, {
     method: "POST",

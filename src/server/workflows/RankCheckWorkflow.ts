@@ -20,6 +20,7 @@ import {
 import { resolveRunGotoUrls } from "@/server/workflows/rankCheckGotoUrls";
 import { verifyRankRun } from "@/server/features/rank-tracking/services/rankVerification";
 import { verifyRunWithGsc } from "@/server/features/rank-tracking/services/gscVerification";
+import { organizationDataforseoKey } from "@/server/serp/serp-settings";
 import { pgStep } from "@/server/workflows/pgStep";
 import { createDataforseoClient } from "@/server/lib/dataforseo";
 import { captureServerEvent } from "@/server/lib/posthog";
@@ -67,6 +68,7 @@ async function prepareRankCheckKeywords(input: {
   trigger: RankCheckParams["trigger"];
   keywordIds?: string[];
   maxCostCredits?: number;
+  byok?: boolean;
 }) {
   // If stale-cleanup marked our run failed before we got here, bail out
   // rather than resurrecting a superseded run.
@@ -107,7 +109,7 @@ async function prepareRankCheckKeywords(input: {
   // The estimate is the worst case, so it covers every read.
   // A timed-out Autumn read throws here instead of reading as 0 credits, so
   // the step retries it rather than refusing a customer who has credits.
-  if (await isHostedServerAuthMode()) {
+  if (!input.byok && (await isHostedServerAuthMode())) {
     const credits = await getUsageCreditsRemaining(
       input.billingCustomer.organizationId,
     );
@@ -366,6 +368,16 @@ export class RankCheckWorkflow extends WorkflowEntrypoint<
         `[rank-check] ${runId} starting (trigger=${trigger}, devices=${devices})`,
       );
 
+      const dataforseoApiKey = await pgStep(
+        step,
+        "resolve-serp-key",
+        FREE_STEP_CONFIG,
+        () => organizationDataforseoKey(billingCustomer.organizationId),
+      );
+      const runCustomer = dataforseoApiKey
+        ? { ...billingCustomer, byok: true }
+        : billingCustomer;
+
       const prepareResult = await pgStep(
         step,
         "prepare",
@@ -374,17 +386,18 @@ export class RankCheckWorkflow extends WorkflowEntrypoint<
           prepareRankCheckKeywords({
             runId,
             configId,
-            billingCustomer,
+            billingCustomer: runCustomer,
             devices,
             serpDepth,
             trigger,
             keywordIds,
             maxCostCredits,
+            byok: Boolean(dataforseoApiKey),
           }),
       );
 
       const keywords = prepareResult.keywords;
-      const client = createDataforseoClient(billingCustomer);
+      const client = createDataforseoClient(runCustomer);
 
       console.log(`[rank-check] ${runId} loaded ${keywords.length} keywords`);
 
@@ -397,6 +410,7 @@ export class RankCheckWorkflow extends WorkflowEntrypoint<
           devices,
           serpDepth,
           domain,
+          dataforseoApiKey: dataforseoApiKey ?? undefined,
           locationCode,
           languageCode,
           locationName,

@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { env } from "cloudflare:workers";
-import { and, desc, eq } from "drizzle-orm";
-import { timingSafeEqual } from "node:crypto";
+import { desc, eq } from "drizzle-orm";import { timingSafeEqual } from "node:crypto";
 
 import { db } from "@/db";
 import { rankSnapshots, rankTrackingConfigs, rankTrackingKeywords } from "@/db/schema";
@@ -32,6 +31,22 @@ interface ExportRow {
   confidence: string;
   gscAgreement: string | null;
   gscPosition: number | null;
+  verificationState: string;
+  anomalyReasons: string | null;
+}
+
+function pendingBaseline(value: string | null): number | null {
+  if (!value) return null;
+  try {
+    const parsed = JSON.parse(value) as unknown;
+    if (parsed && typeof parsed === "object" && "baseline" in parsed) {
+      const baseline = (parsed as { baseline?: unknown }).baseline;
+      return typeof baseline === "number" ? baseline : null;
+    }
+  } catch {
+    // Fall through to no baseline.
+  }
+  return null;
 }
 
 export const Route = createFileRoute("/api/rank-lens/export")({
@@ -59,6 +74,8 @@ export const Route = createFileRoute("/api/rank-lens/export")({
             confidence: rankSnapshots.providerConfidence,
             gscAgreement: rankSnapshots.gscAgreement,
             gscPosition: rankSnapshots.gscPosition,
+            verificationState: rankSnapshots.verificationState,
+            anomalyReasons: rankSnapshots.anomalyReasons,
           })
           .from(rankSnapshots)
           .innerJoin(
@@ -69,12 +86,7 @@ export const Route = createFileRoute("/api/rank-lens/export")({
             rankTrackingConfigs,
             eq(rankTrackingConfigs.id, rankTrackingKeywords.configId),
           )
-          .where(
-            and(
-              eq(rankTrackingConfigs.projectId, projectId),
-              eq(rankSnapshots.verificationState, "trusted"),
-            ),
-          )
+          .where(eq(rankTrackingConfigs.projectId, projectId))
           .orderBy(desc(rankSnapshots.checkedAt))
           .limit(20_000);
 
@@ -98,18 +110,37 @@ export const Route = createFileRoute("/api/rank-lens/export")({
           }
         }
 
-        const payload = [...best.values()].map((row) => ({
-          keyword: row.keyword,
-          volume: row.volume,
-          position: row.position,
-          url: row.url,
-          capturedAt: row.checkedAt,
-          confidence: row.confidence,
-          verificationState: "trusted",
-          gscAgreement: row.gscAgreement,
-          gscPosition: row.gscPosition,
-          serpFeatures: row.serpFeatures ? (JSON.parse(row.serpFeatures) as string[]) : [],
-        }));
+        const payload = [...best.values()].map((row) => {
+          const trusted = row.verificationState === "trusted";
+          const baseline = pendingBaseline(row.anomalyReasons);
+          const positionMin =
+            !trusted && row.position !== null
+              ? baseline !== null
+                ? Math.max(1, Math.min(row.position, baseline))
+                : Math.max(1, row.position - 3)
+              : null;
+          const positionMax =
+            !trusted && row.position !== null
+              ? baseline !== null
+                ? Math.max(row.position, baseline)
+                : row.position + 3
+              : null;
+
+          return {
+            keyword: row.keyword,
+            volume: row.volume,
+            position: row.position,
+            positionMin,
+            positionMax,
+            url: row.url,
+            capturedAt: row.checkedAt,
+            confidence: row.confidence,
+            verificationState: row.verificationState,
+            gscAgreement: row.gscAgreement,
+            gscPosition: row.gscPosition,
+            serpFeatures: row.serpFeatures ? (JSON.parse(row.serpFeatures) as string[]) : [],
+          };
+        });
 
         return Response.json(payload, { headers: { "cache-control": "no-store" } });
       },

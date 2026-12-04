@@ -578,6 +578,13 @@ export const organizationAiSettings = pgTable("organization_ai_settings", {
 });
 
 
+export const organizationSerpSettings = pgTable("organization_serp_settings", {
+  organizationId: text("organization_id").primaryKey(),
+  provider: text("provider").notNull().default("dataforseo"),
+  keyCiphertext: text("key_ciphertext"),
+  updatedAt: text("updated_at").notNull(),
+});
+
 export const searchLandscapeEvents = pgTable("search_landscape_events", {
   id: text("id").primaryKey(),
   source: text("source").notNull(),

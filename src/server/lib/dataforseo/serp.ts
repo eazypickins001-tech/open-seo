@@ -220,6 +220,8 @@ export async function postRankCheckTasks(input: {
   languageCode: string;
   locationName?: string;
   depth: number;
+  /** A workspace's own DataForSEO key, when it brought one. */
+  apiKey?: string;
 }): Promise<DataforseoApiResponse<PostedRankCheckTask[]>> {
   if (input.tasks.length === 0 || input.tasks.length > MAX_TASKS_PER_POST) {
     throw new AppError(
@@ -250,6 +252,7 @@ export async function postRankCheckTasks(input: {
       // DataForSEO task id back to our keyword without relying on order.
       tag: `${task.keywordId}:${task.device}`,
     })),
+    { apiKey: input.apiKey },
   );
 
   if (!response || response.status_code !== 20000) {
@@ -303,8 +306,9 @@ export async function fetchRankCheckTaskResult(input: {
   keywordId: string;
   keyword: string;
   targetDomain: string;
+  apiKey?: string;
 }): Promise<RankCheckTaskOutcome> {
-  const outcome = await fetchSerpTaskResult(input.taskId);
+  const outcome = await fetchSerpTaskResult(input.taskId, undefined, input.apiKey);
   if (outcome.status !== "completed") return outcome;
   return {
     status: "completed",
@@ -321,10 +325,11 @@ type SerpTaskOutcome =
 export async function fetchSerpTaskResult(
   taskId: string,
   signal?: AbortSignal,
+  apiKey?: string,
 ): Promise<SerpTaskOutcome> {
   const response = await dataforseoGet(
     `/v3/serp/google/organic/task_get/advanced/${encodeURIComponent(taskId)}`,
-    { signal },
+    { signal, apiKey },
   );
   const task = response?.tasks?.[0];
   if (!response || response.status_code !== 20000 || !task) {
